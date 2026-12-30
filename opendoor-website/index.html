@@ -277,5 +277,29 @@ btn.addEventListener('click',function(){
 var enq=document.getElementById('enq');
 if(FORM_URL){enq.href=FORM_URL}else{enq.removeAttribute('target');enq.setAttribute('aria-disabled','true');enq.onclick=function(ev){ev.preventDefault()};document.getElementById('enqnote').hidden=false}
 </script>
+<script>
+(function(){
+var run=0,root=document.documentElement;
+function stop(){run++;root.style.scrollBehavior=''}
+['wheel','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,stop,{passive:true})});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var t=document.getElementById(a.getAttribute('href').slice(1));
+  if(!t||a.id==='enq')return;
+  e.preventDefault();stop();
+  var me=run,from=scrollY,to=Math.max(0,Math.min(from+t.getBoundingClientRect().top,root.scrollHeight-innerHeight)),start;
+  root.style.scrollBehavior='auto';
+  history.pushState(null,'',a.getAttribute('href'));
+  requestAnimationFrame(function step(now){
+    if(me!==run)return;
+    start=start||now;
+    var p=Math.min((now-start)/1800,1),k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    scrollTo(0,from+(to-from)*k);
+    if(p<1)requestAnimationFrame(step);else root.style.scrollBehavior='';
+  });
+});
+})();
+</script>
 </body>
 </html>
