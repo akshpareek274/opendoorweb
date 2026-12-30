@@ -119,3 +119,10 @@ html.snap{scroll-snap-type:y mandatory;overflow-x:clip}html.snap body{overflow-x
 .snap .pane.seen>*:nth-child(2){transition-delay:.25s}
 .snap .pane.seen>*:nth-child(n+3){transition-delay:.5s}
 }
+
+/* soft blurred reveal, free scrolling (no jumping between sections) */
+@media (prefers-reduced-motion:no-preference){
+html.snap{scroll-snap-type:none}
+.snap .pane>*{filter:blur(16px);scale:.94;transition:opacity 1.6s ease,translate 1.6s cubic-bezier(.22,.61,.36,1),scale 1.6s cubic-bezier(.22,.61,.36,1),filter 1.6s ease}
+.snap .pane.seen>*{filter:blur(0);scale:1}
+}
