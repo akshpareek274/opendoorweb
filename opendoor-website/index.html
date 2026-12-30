@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenDoor Web – Websites for Ahmedabad businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3FF;--surface:#FFFFFF;--ink:#1B1740;--muted:#4F4A7A;--line:#1B1740;--shadow:#1B1740;--dot:#DCD5FF;--hl:#FFE88A;--btn:#6C4DFF;--onbtn:#FFFFFF;--pink:#FF4F8B;--cyan:#19C9BA;--sun:#FFD23F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120F2E;--surface:#1D1946;--ink:#F2EEFF;--muted:#B5AEE0;--line:#8C84E0;--shadow:#000000;--dot:#2A2560;--hl:#4A38A8;--btn:#A99BFF;--onbtn:#120F2E}}
+:root[data-theme="dark"]{--bg:#120F2E;--surface:#1D1946;--ink:#F2EEFF;--muted:#B5AEE0;--line:#8C84E0;--shadow:#000000;--dot:#2A2560;--hl:#4A38A8;--btn:#A99BFF;--onbtn:#120F2E}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.3px);background-size:24px 24px;color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo::before{content:"</> ";font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--pink)}
+nav a{margin-left:22px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--pink)}
+.chip{display:inline-block;background:var(--sun);color:#1B1740;border:2px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:600;font-size:14px;margin-bottom:18px;box-shadow:3px 3px 0 var(--shadow)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:36px 0 84px}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--muted);max-width:44ch;margin:20px 0 30px}
+.btn{display:inline-block;background:var(--btn);color:var(--onbtn);border:2px solid var(--line);box-shadow:4px 4px 0 var(--shadow);border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.alt{background:var(--surface);color:var(--ink);margin-left:12px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.editor{background:#120F2E;color:#E9E5FF;border:2px solid var(--line);border-radius:16px;box-shadow:8px 8px 0 var(--pink);overflow:hidden;transform:rotate(1.5deg)}
+.bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#1E1A4D;border-bottom:2px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--pink)}.bar i:nth-child(2){background:var(--sun)}.bar i:nth-child(3){background:var(--cyan)}
+.bar span{margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#B5AEE0}
+.split{display:grid;grid-template-columns:1.2fr 1fr}
+.code{margin:0;padding:18px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.9;white-space:pre;overflow:hidden}
+.c1{color:#FF7FAE}.c2{color:#5EEAD9}.c3{color:#FFD23F}
+.preview{background:var(--sun);border-left:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 14px;min-height:250px}
+.frame{width:130px;height:170px;border:6px solid #1B1740;border-bottom-width:0;border-radius:65px 65px 0 0;background:#FFF3B0;position:relative;overflow:hidden;perspective:700px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:#6C4DFF;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.leaf.l{left:0;transform-origin:left center}.leaf.r{right:0;transform-origin:right center}
+.leaf::after{content:"";position:absolute;top:52%;width:8px;height:8px;border-radius:50%;background:#FFD23F}
+.leaf.l::after{right:9px}.leaf.r::after{left:9px}
+.open .leaf.l{transform:rotateY(-105deg)}.open .leaf.r{transform:rotateY(105deg)}
+.doorbtn{background:#1B1740;color:#FFFFFF;border:0;border-radius:8px;padding:7px 16px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;cursor:pointer}
+section{padding:68px 0;border-top:2px dashed var(--line)}
+section h2{display:inline-block;font-size:clamp(28px,4vw,42px);margin-bottom:12px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(transparent 62%,var(--hl) 62%)}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:24px;box-shadow:5px 5px 0 var(--shadow)}
+.grid>.card:nth-child(4n+1){box-shadow:5px 5px 0 var(--pink)}.grid>.card:nth-child(4n+2){box-shadow:5px 5px 0 var(--cyan)}.grid>.card:nth-child(4n+3){box-shadow:5px 5px 0 var(--sun)}.grid>.card:nth-child(4n){box-shadow:5px 5px 0 var(--btn)}
+.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0;color:var(--muted)}
+.gt{margin:52px 0 6px;font-size:28px;font-weight:800}
+.gt:first-of-type{margin-top:0}
+button.plan{text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:block;width:100%;transition:transform .12s}
+button.plan:hover{transform:translate(-2px,-2px) rotate(-.6deg)}
+.price{font-family:'Bricolage Grotesque',sans-serif;font-size:38px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.worth{color:var(--muted);font-size:14px;margin:0 0 8px}
+.more{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--pink)}
+.more::before{content:"> "}
+.tag{display:inline-block;background:var(--sun);color:#1B1740;border:2px solid var(--line);font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;margin-bottom:10px}
+.note{color:var(--muted);font-size:15px;margin-top:30px}
+.steps .n{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--btn);color:var(--onbtn);font-family:'JetBrains Mono',monospace;font-weight:700;margin-bottom:12px}
+dialog{border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:28px;width:min(620px,calc(100% - 24px));max-height:calc(100% - 48px);overflow:auto;box-shadow:8px 8px 0 var(--pink)}
+dialog::backdrop{background:rgba(10,8,30,.65)}
+dialog h3{font-size:32px;margin-bottom:4px}
+dialog h4{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;margin:22px 0 6px}
+dialog p{margin:0;color:var(--muted)}dialog ul{margin:0;padding-left:20px;color:var(--muted)}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.x{background:var(--surface);border:2px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-weight:600;padding:4px 12px;cursor:pointer}
+.insta{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--pink);color:#1B1740;border:2px solid var(--line);display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;flex:none}
+.insta h3{font-size:22px}.insta p{margin:4px 0 12px;color:var(--muted)}
+footer{border-top:2px dashed var(--line);padding:28px 0;color:var(--muted);font-size:15px}
+@media (max-width:780px){.hero{grid-template-columns:1fr;padding-bottom:56px}.editor{transform:none}.split{grid-template-columns:1fr}.preview{border-left:0;border-top:2px solid var(--line);min-height:0}nav a{margin-left:14px}.btn.alt{margin:12px 0 0}}
+.demo{padding:0;overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.demo .shot{display:block;background:var(--a);color:var(--f);padding:22px 20px;min-height:150px;border-bottom:2px solid var(--line)}
+.demo .shot b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:25px;line-height:1.15;margin-bottom:14px}
+.demo .shot i{display:inline-block;font-style:normal;font-size:13px;font-weight:700;background:var(--f);color:var(--a);border-radius:6px;padding:4px 10px}
+.demo .info{display:block;padding:16px 20px 20px}.demo .info>span{display:block}
+a.demo{display:block;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.leaf,.btn,button.plan{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">OpenDoor Web</a>
+  <nav><a href="#demos">Demos</a><a href="#rates">Rates</a><a href="#instagram">Instagram</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <span class="chip">Web developer in Ahmedabad</span>
+    <h1>We build websites that open doors.</h1>
+    <p>Fast, simple websites for shops, clinics, factories and venues. Customers find you on Google, see your work and send an enquiry in one tap.</p>
+    <a class="btn" href="#contact">Get a free quote</a><a class="btn alt" href="#rates">See rates</a>
+  </div>
+  <div class="editor">
+    <div class="bar"><i></i><i></i><i></i><span>index.html</span></div>
+    <div class="split">
+      <pre class="code" aria-hidden="true"><code><span class="c1">&lt;site</span> <span class="c2">name</span>=<span class="c3">"your-business"</span><span class="c1">&gt;</span>
+  <span class="c1">&lt;google</span> <span class="c2">maps</span>=<span class="c3">"listed"</span> <span class="c1">/&gt;</span>
+  <span class="c1">&lt;mobile</span> <span class="c2">friendly</span>=<span class="c3">"true"</span> <span class="c1">/&gt;</span>
+  <span class="c1">&lt;enquiry</span> <span class="c2">form</span>=<span class="c3">"on"</span> <span class="c1">/&gt;</span>
+  <span class="c1">&lt;door</span> <span class="c2">open</span>=<span class="c3">"on-run"</span> <span class="c1">/&gt;</span>
+<span class="c1">&lt;/site&gt;</span></code></pre>
+      <div class="preview">
+        <div class="frame" id="door" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div></div>
+        <button class="doorbtn" id="doorbtn" type="button" aria-pressed="false">▶ Run</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <h2>What we build</h2>
+  <p class="sub">Every site works on phones first, loads quickly and is set up so people can find you in Google search.</p>
+  <div class="grid">
+    <div class="card"><h3>Business websites</h3><p>Home, services, about and contact pages for clinics, coaching classes, caterers and local shops.</p></div>
+    <div class="card"><h3>Catalogue sites</h3><p>Product pages with photos and prices for traders, manufacturers and wholesalers, with a WhatsApp enquiry button on each item.</p></div>
+    <div class="card"><h3>Google Business setup</h3><p>We set up your Google Maps listing so customers searching nearby see your hours, photos and phone number.</p></div>
+    <div class="card"><h3>Business automation</h3><p>WhatsApp auto-replies and enquiry tracking, so you spend less time on repeat tasks.</p></div>
+  </div>
+</section>
+
+<section id="demos">
+  <h2>Sample sites</h2>
+  <p class="sub">These are demos with made-up details, not client work. Tap one to see how yours could look.</p>
+  <div class="grid">
+    <a class="card demo" target="_blank" rel="noopener" href="demos/clinic/index.html" style="--a:#0b6e8f;--f:#FFFFFF"><span class="shot"><b>Family clinic</b><i>Open demo</i></span><span class="info"><span class="tag">Demo</span></span></a>
+    <a class="card demo" target="_blank" rel="noopener" href="demos/catalogue/index.html" style="--a:#b3261e;--f:#FFFFFF"><span class="shot"><b>Steelware catalogue</b><i>Open demo</i></span><span class="info"><span class="tag">Demo</span></span></a>
+    <a class="card demo" target="_blank" rel="noopener" href="demos/venue/index.html" style="--a:#9c1458;--f:#FFFFFF"><span class="shot"><b>Party venue</b><i>Open demo</i></span><span class="info"><span class="tag">Demo</span></span></a>
+  </div>
+</section>
+
+<section id="process">
+  <h2>How it works</h2>
+  <p class="sub">From your first message to a live website in four simple steps.</p>
+  <div class="grid steps">
+    <div class="card"><div class="n">1</div><h3>Share your details</h3><p>Send your business name, photos and what you offer.</p></div>
+    <div class="card"><div class="n">2</div><h3>See a preview</h3><p>We build your site and send a link so you can check it on your phone.</p></div>
+    <div class="card"><div class="n">3</div><h3>Ask for changes</h3><p>Tell us what to adjust. We update it until you are happy.</p></div>
+    <div class="card"><div class="n">4</div><h3>Go live</h3><p>Your site is published and ready to share on WhatsApp and Instagram.</p></div>
+  </div>
+</section>
+
+<section id="rates">
+  <h2>Rates</h2>
+  <p class="sub">Plans start from ₹999. Tap any plan to see exactly what you get, how it works and what we need from you.</p>
+  <div id="plans"></div>
+  <p class="note">Domain and hosting cost extra, around ₹1,500 a year. Need something different? Message us for a custom quote.</p>
+</section>
+
+<section id="instagram">
+  <h2>Follow our work</h2>
+  <p class="sub">New sites and client results go on Instagram first.</p>
+  <div class="card insta">
+    <div class="avatar" aria-hidden="true">OD</div>
+    <div>
+      <h3>@opendoor.web</h3>
+      <p>OpenDoor Web · Websites for Ahmedabad businesses</p>
+      <a class="btn" id="igLink" href="https://www.instagram.com/opendoor.web/" target="_blank" rel="noopener">Open Instagram profile</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Tell us about your business</h2>
+  <p class="sub">Fill in a short form and we will get back to you with a quote.</p>
+  <p id="picked" class="sub" style="margin-top:-18px"></p>
+  <a class="btn" id="enq" href="#contact" target="_blank" rel="noopener">Send enquiry</a>
+  <p class="sub" style="margin:18px 0 0">Or email us at <a href="mailto:opendoor.web.official@gmail.com" style="overflow-wrap:anywhere">opendoor.web.official@gmail.com</a></p>
+  <p class="note" id="enqnote" hidden>The enquiry form is being set up. Please check back soon.</p>
+</section>
+</main>
+
+<footer>© OpenDoor Web, Ahmedabad, Gujarat. Instagram: <a href="https://www.instagram.com/opendoor.web/" target="_blank" rel="noopener">@opendoor.web</a> · Email: <a href="mailto:opendoor.web.official@gmail.com" style="overflow-wrap:anywhere">opendoor.web.official@gmail.com</a></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+var FORM_URL="https://forms.gle/L9EBnmQ4rwNXaPqZ6"; /* Google Form link */
+var DOMAIN="Domain and hosting (around ₹1,500 a year)";
+var P={
+ sc:{n:"Starter Combo",p:"₹2,999",w:"Worth ₹3,997",tag:"Best for beginners",s:"A 1-page website, a Google Maps listing and WhatsApp auto-replies.",
+  inc:["Starter website (₹999)","Google Business setup (₹999)","WhatsApp replies (₹1,999)"],
+  who:"Shops and small service providers who have nothing online yet.",
+  how:"Day 1: you send your details and photos. Days 2 to 4: we build the page and set up your Google listing. Days 5 to 7: we set up WhatsApp replies and show you how to use them.",
+  need:"Business name, address, phone number, timings, 5 to 10 photos and a list of your services or products.",t:"7 to 10 days",no:["Domain and hosting","Paid ads"]},
+ bc:{n:"Business Combo",p:"₹12,999",w:"Worth ₹15,996",tag:"Most chosen",s:"A 5-page website with Google listing, WhatsApp replies and enquiry tracking.",
+  inc:["Business website (₹9,999)","Google Business setup (₹999)","WhatsApp replies (₹1,999)","Lead capture (₹2,999)"],
+  who:"Clinics, coaching classes, caterers and service businesses that get customers from enquiries.",
+  how:"We build the website first, then connect the enquiry form to a Google Sheet, then set up your Google listing and WhatsApp replies. You see a preview link before anything goes live.",
+  need:"Everything in the Starter Combo, plus text for each page and your logo if you have one.",t:"12 to 15 days",no:["Domain and hosting","Paid ads"]},
+ cc:{n:"Complete Combo",p:"₹22,999",w:"Worth ₹28,992",tag:"Best value",s:"Everything you need online: catalogue site, branding, automation and 3 months of care.",
+  inc:["Catalogue website, up to 30 products (₹19,999)","Logo and branding (₹1,499)","Google Business setup (₹999)","WhatsApp replies (₹1,999)","Lead capture (₹2,999)","3 months of Website care (₹1,497)"],
+  who:"Traders, manufacturers and wholesalers who want a full online presence in one go.",
+  how:"We start with your logo and colours, then build the catalogue around them, then connect Google, WhatsApp and the enquiry sheet. For 3 months after launch, send us changes and we make them.",
+  need:"Product photos and prices, business details, and any existing logo or brand colours.",t:"18 to 21 days",no:["Domain and hosting","More than 30 products"]},
+ st:{n:"Starter",p:"₹999",s:"A 1-page website that shows who you are and how to reach you.",
+  inc:["One mobile-friendly page","Business name, services and photos","Call and WhatsApp buttons","Google Map of your location"],
+  who:"Anyone who just needs a simple page to share on WhatsApp and Instagram.",
+  how:"You send your details and photos. We build the page, send you a preview link, change anything you ask for once, then publish it.",
+  need:"Business name, address, phone number, timings, a few photos and a short description.",t:"3 to 5 days",no:["Extra pages","Domain and hosting","Changes after launch (see Website care)"]},
+ bu:{n:"Business",p:"₹9,999",tag:"Most chosen",s:"A 5-page website with gallery, map and enquiry form.",
+  inc:["Up to 5 pages: Home, About, Services, Gallery, Contact","Photo gallery","Enquiry form that sends to WhatsApp","Basic Google search setup","Works well on phones"],
+  who:"Clinics, coaching classes, caterers, party plots and other local businesses.",
+  how:"We agree on the pages, you send the content, we build and share a preview link. You get two rounds of changes before launch.",
+  need:"Text and photos for each page, business details and your logo if you have one.",t:"8 to 10 days",no:["Domain and hosting","Writing long articles","Online payments"]},
+ ca:{n:"Catalogue",p:"₹19,999",s:"A product website where each item has an enquiry button.",
+  inc:["Up to 30 products with photos and prices","Categories and search","WhatsApp enquiry button on every product","Google Business setup basics","Works well on phones"],
+  who:"Traders, manufacturers, wholesalers and shops with many products.",
+  how:"You send product photos and prices in a sheet. We build the catalogue pages and link each one to WhatsApp, then share a preview.",
+  need:"Product photos, names, prices and categories, preferably in an Excel or Google Sheet.",t:"12 to 15 days",no:["Online payments and checkout","More than 30 products (extra products priced per 10)"]},
+ wr:{n:"WhatsApp replies",p:"₹1,999",s:"Automatic answers to customers who message your business.",
+  inc:["Greeting message for new chats","Away message outside business hours","Quick replies for your common questions","Labels to sort customers"],
+  who:"Any business that gets repeated questions about price, timing or location.",
+  how:"We set this up in the free WhatsApp Business app on your phone, then show you how to use quick replies and labels.",
+  need:"Your WhatsApp Business number and a list of the questions customers ask most.",t:"1 to 2 days",no:["Chatbots that talk freely","WhatsApp API or bulk messages"]},
+ lc:{n:"Lead capture",p:"₹2,999",s:"Website enquiries saved in one sheet, with an alert for every new one.",
+  inc:["Enquiry form connected to a Google Sheet","Email alert on every new enquiry","Status column to track follow-ups","A short guide on using the sheet"],
+  who:"Businesses that already have or are getting a website and want to stop losing enquiries.",
+  how:"We connect your website form to a Google Sheet using Google tools, test it with sample enquiries and hand over the sheet.",
+  need:"A Google account, the email for alerts and the details you want to collect from customers.",t:"2 to 3 days",no:["Paid CRM software","Automatic messages to customers"]},
+ gb:{n:"Google Business setup",p:"₹999",s:"Get your business to appear on Google Maps and local search.",
+  inc:["Business listing created and verified","Photos, timings and services added","Link to your website and WhatsApp","A link customers can use to leave reviews"],
+  who:"Any business with a shop, clinic, office or workshop that customers visit or search for nearby.",
+  how:"We create the listing and start verification. Google then sends a code to your location or phone, which you share with us to finish.",
+  need:"Exact address, phone number, timings, photos of the front and inside, and access to the verification code.",t:"2 to 3 days, plus Google’s verification time",no:["Guaranteed ranking","Paid Google ads"]},
+ lg:{n:"Logo and branding",p:"₹1,499",s:"A clean logo and brand colours for your business.",
+  inc:["One logo in 2 concepts, with 2 rounds of changes","Brand colours and fonts","Logo files for print and social media","Profile picture for Instagram and WhatsApp"],
+  who:"New businesses and anyone using a plain text name or an old logo.",
+  how:"You tell us your business name, style and colours you like. We share two concepts, you pick one, we refine it and send final files.",
+  need:"Business name, tagline if any, and examples of logos you like.",t:"3 to 4 days",no:["Complex illustrations","Printing of cards or banners"]},
+ wc:{n:"Website care",p:"₹499",u:"/ month",s:"We keep your website updated and running.",
+  inc:["Text and photo changes","Price and offer updates","Regular checks that the site is working","Fixes within 2 days"],
+  who:"Anyone who does not want to deal with updating the website themselves.",
+  how:"Message us on WhatsApp with the change you want. We make it and confirm when it is live.",need:"Your changes sent on WhatsApp, with photos or text.",t:"Changes within 2 days",no:["New pages (priced separately)","Redesigns"]}
+};
+var G=[["Combo plans","Bundles that cost less than buying each plan separately.",["sc","bc","cc"]],
+["Website plans","One-time price to build your site.",["st","bu","ca"]],
+["Automation plans","Save hours every week on repeat work.",["wr","lc"]],
+["Extras","Add these to any website, or take them on their own.",["gb","lg","wc"]]];
+function li(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")}
+var out="";
+G.forEach(function(g){
+ out+='<h3 class="gt">'+g[0]+'</h3><p class="sub" style="margin-bottom:18px">'+g[1]+'</p><div class="grid">';
+ g[2].forEach(function(k){var x=P[k];
+  out+='<button type="button" class="card plan'+(x.tag==="Most chosen"?" best":"")+'" data-k="'+k+'">'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+'<h3>'+x.n+'</h3><div class="price">'+x.p+(x.u?' <small>'+x.u+'</small>':'')+'</div>'+(x.w?'<p class="worth">'+x.w+'</p>':'')+'<p>'+x.s+'</p><span class="more">See details</span></button>';
+ });
+ out+='</div>';
+});
+document.getElementById('plans').innerHTML=out;
+var dlg=document.getElementById('dlg');
+function show(k){var x=P[k];
+ dlg.innerHTML='<div class="dhead"><div><h3 id="dt">'+x.n+'</h3><div class="price" style="margin:0">'+x.p+(x.u?' <small>'+x.u+'</small>':'')+(x.w?' <small>'+x.w+'</small>':'')+'</div></div><button class="x" type="button" id="dx">Close</button></div>'+
+ '<p style="margin-top:12px">'+x.s+'</p><h4>What you get</h4><ul>'+li(x.inc)+'</ul><h4>Who it is for</h4><p>'+x.who+'</p><h4>How it works</h4><p>'+x.how+'</p><h4>What we need from you</h4><p>'+x.need+'</p><h4>Delivery time</h4><p>'+x.t+'</p><h4>Not included</h4><ul>'+li(x.no)+'</ul>'+
+ '<p style="margin-top:24px"><button class="btn" type="button" id="dask">Ask about this plan</button></p>';
+ dlg.showModal();
+ document.getElementById('dx').onclick=function(){dlg.close()};
+ document.getElementById('dask').onclick=function(){dlg.close();document.getElementById('picked').textContent='Selected plan: '+x.n+' ('+x.p+(x.u?' '+x.u:'')+'). Please mention it in the form.';location.hash='contact'};
+}
+document.getElementById('plans').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)show(b.getAttribute('data-k'))});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+var door=document.getElementById('door'),btn=document.getElementById('doorbtn');
+btn.addEventListener('click',function(){
+  var o=door.classList.toggle('open');
+  btn.textContent=o?'■ Stop':'▶ Run';
+  btn.setAttribute('aria-pressed',o);
+});
+var enq=document.getElementById('enq');
+if(FORM_URL){enq.href=FORM_URL}else{enq.removeAttribute('target');enq.setAttribute('aria-disabled','true');enq.onclick=function(ev){ev.preventDefault()};document.getElementById('enqnote').hidden=false}
+</script>
+</body>
+</html>
